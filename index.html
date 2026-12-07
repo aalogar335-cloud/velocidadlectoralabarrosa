@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evaluación Lectora - CEIP La Barrosa</title>
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Evaluación Lectora">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- jsPDF (descarga de lecturas en PDF) -->
@@ -105,9 +113,21 @@
         .print-only {
             display: none;
         }
+
+        /* --- AVISO PARA INSTALAR LA APP --- */
+        .btn-instalar[hidden] { display: none !important; }
+        .inst { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: min(560px, calc(100% - 24px)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #fff; border: 2px solid #1e3a8a; border-radius: 16px; box-shadow: 0 8px 24px rgba(30, 41, 59, 0.3); z-index: 60; font-weight: 600; font-size: 0.9rem; color: #1e293b; box-sizing: border-box; }
+        .inst[hidden] { display: none; }
+        .inst .acts { display: flex; gap: 8px; flex: none; }
+        .inst button { border: none; cursor: pointer; border-radius: 10px; font-weight: 700; padding: 8px 16px; font-size: 0.9rem; font-family: inherit; }
+        .inst .si { background: #1e3a8a; color: #fff; }
+        .inst .no { background: #f1f5f9; color: #1e293b; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
+
+    <!-- LICENCIA CREATIVE COMMONS -->
+    <div class="bg-slate-900 text-slate-400 text-[11px] text-center py-1.5 px-3 no-print"><a href="https://velocidadlectoralabarrosa.netlify.app/" class="underline hover:text-white">Evaluación Lectora</a> © 2026 by <a href="https://example.com" class="underline hover:text-white">Andrés Alonso</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="underline hover:text-white" target="_blank" rel="license noopener noreferrer">CC BY-NC-ND 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"><img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"><img src="https://mirrors.creativecommons.org/presskit/icons/nd.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"></div>
 
     <!-- LOGIN -->
     <div id="loginOverlay" class="fixed inset-0 z-50 bg-slate-100 flex items-center justify-center p-4 no-print">
@@ -128,7 +148,9 @@
                 </div>
                 <p id="loginError" class="hidden text-xs bg-red-50 text-red-700 border border-red-100 rounded-lg p-2"></p>
                 <button type="submit" id="loginBtn" class="w-full bg-barrosa-navy hover:opacity-90 text-white font-bold py-2.5 rounded-lg transition disabled:opacity-50">Entrar</button>
+                <button type="button" class="btn-instalar w-full border-2 border-barrosa-navy text-barrosa-navy hover:bg-barrosa-navy hover:text-white font-bold py-2 rounded-lg transition" hidden><i class="fa-solid fa-download mr-1.5"></i>Instalar app</button>
             </form>
+            <p class="text-[10px] text-slate-400 text-center mt-5 leading-relaxed lic-login"><a href="https://velocidadlectoralabarrosa.netlify.app/" class="underline">Evaluación Lectora</a> © 2026 by <a href="https://example.com" class="underline">Andrés Alonso</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="underline" target="_blank" rel="license noopener noreferrer">CC BY-NC-ND 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"><img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"><img src="https://mirrors.creativecommons.org/presskit/icons/nd.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;display:inline-block;vertical-align:text-bottom;"></p>
         </div>
     </div>
 
@@ -154,6 +176,7 @@
         <div id="userBar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 flex justify-end items-center gap-3 text-xs text-slate-300">
             <i class="fa-solid fa-user-check text-emerald-400"></i>
             <span id="userEmail" class="font-semibold"></span>
+            <button type="button" class="btn-instalar bg-emerald-500/90 hover:bg-emerald-500 text-white border border-emerald-300/40 rounded-md px-2.5 py-1 font-semibold transition" hidden title="Instalar app / crear acceso directo"><i class="fa-solid fa-download mr-1"></i>Instalar app</button>
             <button onclick="Auth.openPwd()" class="bg-white/10 hover:bg-white/20 border border-white/20 rounded-md px-2.5 py-1 font-semibold transition"><i class="fa-solid fa-key mr-1"></i>Cambiar contraseña</button>
             <button onclick="Auth.logout()" class="bg-white/10 hover:bg-white/20 border border-white/20 rounded-md px-2.5 py-1 font-semibold transition">Cerrar sesión</button>
         </div>
@@ -2280,6 +2303,45 @@
             app = new ReadingApp();
             Auth.init();
         };
+    </script>
+    <div id="inst" class="inst no-print" hidden></div>
+    <script>
+    /* ---------- Instalar como aplicación ---------- */
+    (function () {
+        var promptInst = null;
+        var banner = document.getElementById('inst');
+        function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+        var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        function instalarApp() {
+            if (promptInst) {
+                promptInst.prompt();
+                Promise.resolve(promptInst.userChoice).catch(function () {}).then(function () { promptInst = null; banner.hidden = true; });
+            } else if (ios) {
+                alert('Para instalar la app en iPhone/iPad:\n\n1. Abre esta página en Safari.\n2. Pulsa el botón Compartir.\n3. Elige «Añadir a pantalla de inicio».');
+            } else {
+                alert('Para instalarla como acceso directo en el ordenador:\n\n• Chrome o Edge: pulsa el icono de instalar (a la derecha de la barra de direcciones) o abre el menú ⋮ y elige «Instalar Evaluación Lectora».\n• Safari (Mac): menú Archivo → «Añadir al Dock».\n• Firefox de escritorio no permite instalar aplicaciones.');
+            }
+        }
+        function mostrar() {
+            var oculto = false; try { oculto = localStorage.getItem('instOculto_evallectora') === '1'; } catch (e) {}
+            if (standalone() || oculto) { banner.hidden = true; return; }
+            if (promptInst) banner.innerHTML = '<span>📲 Instala Evaluación Lectora en tu dispositivo</span><span class="acts"><button class="si" id="instSi">Instalar</button><button class="no" id="instNo" aria-label="Cerrar">✕</button></span>';
+            else if (ios) banner.innerHTML = '<span>📲 Para instalar la app, pulsa <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.</span><span class="acts"><button class="no" id="instNo" aria-label="Cerrar">✕</button></span>';
+            else { banner.hidden = true; return; }
+            banner.hidden = false;
+            var si = document.getElementById('instSi'); if (si) si.onclick = instalarApp;
+            document.getElementById('instNo').onclick = function () { banner.hidden = true; try { localStorage.setItem('instOculto_evallectora', '1'); } catch (e) {} };
+        }
+        function botones() {
+            var ocultar = standalone();
+            document.querySelectorAll('.btn-instalar').forEach(function (b) { b.hidden = ocultar; b.onclick = instalarApp; });
+        }
+        window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); promptInst = e; mostrar(); });
+        window.addEventListener('appinstalled', function () { promptInst = null; banner.hidden = true; document.querySelectorAll('.btn-instalar').forEach(function (b) { b.hidden = true; }); });
+        botones();
+        mostrar();
+        if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    })();
     </script>
 </body>
 </html>
